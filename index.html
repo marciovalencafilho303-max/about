@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#393939">
+  <title>URSD — Sobre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="Navegação lateral">
+    <img class="soviet-star" src="assets/soviet-star.webp" alt="">
+    <a class="about-link" href="https://marciovalencafilho303-max.github.io/URSD/" aria-label="Abrir o site da URSD">
+      <img class="about" src="assets/about.png" alt="About">
+    </a>
+  </aside>
+
+  <main class="page">
+    <section class="cards-stage" aria-label="Sobre a URSD">
+      <div class="cards-stack" id="cardsStack">
+        <article class="info-card is-active" tabindex="0" role="button" aria-pressed="true" aria-label="O que é a URSD?">
+          <h1>O que é a URSD?</h1>
+          <div class="card-copy">
+            <p>URSD é a sigla para União das Repúblicas Socialistas Digitais.</p>
+            <p>Fundada por Marcio Valença, mais conhecido como 01CR4M, a URSD é uma organização independente dedicada ao desenvolvimento, à recriação e à adaptação de softwares inspirados em aplicativos conhecidos, tendo como principais princípios a acessibilidade, a liberdade de uso e o desenvolvimento de código aberto.</p>
+            <p>A URSD é uma iniciativa independente, atualmente administrada por uma única pessoa, com projetos desenvolvidos por meio da combinação de criatividade humana e inteligência artificial.</p>
+          </div>
+        </article>
+
+        <article class="info-card" tabindex="0" role="button" aria-pressed="false" aria-label="Os aplicativos têm vírus?">
+          <h2>Os aplicativos têm vírus?</h2>
+          <div class="card-copy">
+            <p>A URSD busca oferecer softwares seguros e transparentes. Entretanto, nenhum programa pode ter sua segurança garantida de forma absoluta.</p>
+            <p>Para verificar os projetos, os usuários podem consultar os códigos-fonte disponibilizados nos respectivos repositórios do GitHub e analisar os arquivos baixados por meio de ferramentas como o VirusTotal.</p>
+            <p>A transparência e o desenvolvimento de código aberto são princípios importantes da URSD.</p>
+          </div>
+        </article>
+
+        <article class="info-card" tabindex="0" role="button" aria-pressed="false" aria-label="Quem desenvolve os projetos?">
+          <h2>Quem desenvolve os projetos?</h2>
+          <div class="card-copy">
+            <p>Todos os projetos atuais da URSD são desenvolvidos por 01CR4M, com o auxílio de ferramentas de inteligência artificial.</p>
+            <p>Cada projeto é desenvolvido e mantido de maneira independente, compartilhando a identidade da organização.</p>
+          </div>
+        </article>
+
+        <article class="info-card" tabindex="0" role="button" aria-pressed="false" aria-label="Nossa filosofia">
+          <h2>Nossa filosofia</h2>
+          <div class="card-copy">
+            <p>Acreditamos que o acesso à tecnologia, ao conhecimento e às ferramentas de criação não deveria ser um privilégio reservado àqueles que podem pagar por elas.</p>
+            <p>Nossa filosofia é simples: disponibilizar a todos aquilo que muitos desejam, mas que, devido às barreiras financeiras, acabam não conseguindo alcançar. Defendemos que a tecnologia deve servir ao povo, e não apenas ao lucro.</p>
+            <p>Inspirados pelos ideais de igualdade, cooperação e coletividade, buscamos desenvolver alternativas acessíveis, livres e de código aberto, onde qualquer pessoa possa utilizar, estudar, modificar e compartilhar.</p>
+            <p class="card-motto">O conhecimento não deve ter dono, a criatividade não deve ter preço e a tecnologia deve pertencer a todos.</p>
+          </div>
+        </article>
+      </div>
+      <p class="cards-hint">Clique em um cartão para trazê-lo à frente</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const stack = document.getElementById('cardsStack');
+      const cards = Array.from(stack.querySelectorAll('.info-card'));
+      let activeIndex = 0;
+
+      function arrangeCards(index) {
+        activeIndex = index;
+        cards.forEach((card, i) => {
+          const relative = (i - activeIndex + cards.length) % cards.length;
+          card.classList.toggle('is-active', relative === 0);
+          card.style.setProperty('--stack-order', String(cards.length - relative));
+          card.style.setProperty('--stack-offset', String(relative));
+          card.setAttribute('aria-pressed', relative === 0 ? 'true' : 'false');
+          card.style.zIndex = String(cards.length - relative);
+        });
+      }
+
+      cards.forEach((card, index) => {
+        card.addEventListener('click', () => arrangeCards(index));
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            arrangeCards(index);
+          }
+        });
+      });
+
+      arrangeCards(0);
+    })();
+  </script>
+</body>
+</html>
